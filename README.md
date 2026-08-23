@@ -19,6 +19,7 @@ Neue Envy can be used by directly using the **EnvyCore** library or by using **E
 
 ### Building
 **Dependencies**
+
 Both EnvyCore and EnvyCommandline vendor all their dependencies. The licenses for them are in `/<EnvyCore OR EnvyCommandline>/Vendor/<Dependency/`.
 
 On `/EnvyCore`, run `make`.
