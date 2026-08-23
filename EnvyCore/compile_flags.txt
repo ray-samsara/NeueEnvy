@@ -1,0 +1,4 @@
+-I./Include
+-I.
+-I./Source
+-std=gnu99
