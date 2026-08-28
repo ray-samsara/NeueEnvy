@@ -3,6 +3,6 @@
 
 #include <Tokenizer.h>
 
-int simulate_components(e_token_t *tokens);
+int simulate_tokens(e_token_t *tokens);
 
 #endif // T_SIMULATE_H

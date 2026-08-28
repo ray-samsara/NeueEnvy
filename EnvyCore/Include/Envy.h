@@ -22,6 +22,7 @@ typedef enum
 {
   e_task_compile,
   e_task_simulate,
+  e_task_previewtokens
 } e_task_type_t;
 
 typedef struct

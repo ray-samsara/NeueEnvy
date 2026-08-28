@@ -8,6 +8,7 @@
 #include "Tokenizer.h"
 #include "Common/ErrorReporting.h"
 #include "Tasks/Simulate.h"
+#include "Tasks/PreviewTokens.h"
 
 static const char *read_source(const char *file_path)
 {
@@ -29,19 +30,6 @@ static const char *read_source(const char *file_path)
   return file_contents;
 }
 
-
-[[ maybe_unused ]] static const char *task_type_as_cstr(e_task_type_t task_type)
-{
-  switch (task_type)
-  {
-    case e_task_compile:  return "compile";
-    case e_task_simulate: return "simulate";
-    default:
-      report_error("invalid task_type\n");
-      abort();
-  }
-}
-
 e_task_t envy_create_new_task(
   e_task_type_t type,
   const char *input_filename,
@@ -61,6 +49,7 @@ int envy_start_task(e_task_t *task)
   // fprintf(stderr, "TODO: read %s and %s it to %s\n", task->fn_in, task_type_as_cstr(task->type), task->fn_out);
 
   const char *source = read_source(task->fn_in);
+  /*
   if (task->type == e_task_simulate)
   {
     e_tokenizer_t tz_interface = create_new_tokenizer(source, strlen(source));
@@ -70,5 +59,20 @@ int envy_start_task(e_task_t *task)
   {
     report_error("task->type is set to e_task_compile, which has not been implemented yet\n");
     abort();
+  }
+  */
+  e_tokenizer_t tz_interface = create_new_tokenizer(source, strlen(source));
+  switch (task->type)
+  {
+    case e_task_simulate:
+      return simulate_tokens(start_tokenizer(&tz_interface));
+    case e_task_compile:
+      report_error("task->type is set to e_task_compile, which has not been implemented yet\n");
+      abort();
+    case e_task_previewtokens:
+      return preview_tokens(start_tokenizer(&tz_interface));
+    default:
+      report_error("unknown task type (task->type=%d)\n", task->type);
+      abort();
   }
 }

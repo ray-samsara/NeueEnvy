@@ -8,7 +8,7 @@ DEV_STAGE				 := alpha
 CXX              := c++
 CC               := cc
 
-CFLAGS           := -Wall -Wextra -Wpedantic -O0 -ggdb -I./Include -I. -I./Source
+CFLAGS           := -Wno-discarded-qualifiers -Wall -Wextra -Wpedantic -O0 -ggdb -I./Include -I. -I./Source
 
 OUTPUT_FILE_NAME := $(NAME).a
 

@@ -1,45 +1,46 @@
+#include <assert.h>
+#include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>
 
-#include "../Simulate.h"
-#include "../../Tokenizer.h"
 #include "Stack.h"
 
-#include <Common/ArrayLength.h>
-#include <Common/ErrorReporting.h>
+#include <Tasks/Simulate.h>
 
 #include <Vendor/stb_ds.h>
 
-int simulate_components(e_token_t *tokens)
-{
-  int token_size = arrlen(tokens);
-  /*
-  for (int i = 0; i < component_size; ++i)
-  {
-    printf("line %d:\n", i);
-    printf("... tokens[%d]->type = %s\n", i, token_type_as_cstr(tokens[i].type));
-    printf("... tokens[%d]->repr = %s\n", i, tokens[i].repr);
-  }
-  */
+#define create_new_register(name, data) (e_reg_t){ name, data }
+#define create_new_stack_object(type, data) (e_stack_object_t){ type, data }
 
-  e_ts_stack_object_t *stack = NULL;
-  for (int i = 0; i < token_size; ++i)
-  { 
+static char *obj_type_as_str(e_obj_type type)
+{
+  switch (type)
+  {
+    case eo_MOVE: return "eo_MOVE";
+    case eo_ADDV: return "eo_ADDV";
+    case eo_DUMP: return "eo_DUMP";
+    default: return "<invalid object type>";
+  }
+}
+
+static e_stack_object_t *populate_stack(e_token_t *tokens)
+{
+  e_stack_object_t *stack = NULL;
+
+  for (int i = 0; i < arrlen(tokens); ++i)
+  {
     switch (tokens[i].type)
     {
-      // TODO: keep e_token_NULL in Tokenizer.h
       case e_token_UNKNOWN:
       case e_token_NULL:
-        report_error("unknown token found during simulation; cannot populate stack\n");
-        abort();
+        break;
       case e_token_MOVE:
-        arrput(stack, create_new_stack_object(e_ts_stack_object_type_Move, atoi(tokens[i++].repr)));
+        arrput(stack, create_new_stack_object(eo_MOVE, create_new_register(tokens[i+2].repr, tokens[i+1].repr)));
         break;
       case e_token_ADDV:
-        arrput(stack, create_new_stack_object(e_ts_stack_object_type_Add, atoi(tokens[i++].repr)));
+        arrput(stack, create_new_stack_object(eo_ADDV, create_new_register(tokens[i+2].repr, tokens[i+1].repr)));
         break;
       case e_token_DUMP:
-        arrput(stack, create_new_stack_object(e_ts_stack_object_type_Dump, -1));
+        arrput(stack, create_new_stack_object(eo_DUMP, {0}));
         break;
       case e_token_REGISTER:
       case e_token_LITERAL:
@@ -47,5 +48,23 @@ int simulate_components(e_token_t *tokens)
     }
   }
 
+  return stack;
+}
+
+int simulate_tokens(e_token_t *tokens)
+{
+  e_stack_object_t *stack = populate_stack(tokens);
+  for (int i = 0; i < arrlen(stack); ++i)
+  {
+    printf("stack[%d] {\n", i);
+    printf("  .type = '%s'\n", obj_type_as_str(stack[i].type));
+    printf("  .data = {\n");
+    printf("    .reg_name = '%s'\n", stack[i].data.reg_name);
+    printf("    .reg_data = '%s'\n", stack[i].data.reg_data);
+    printf("  }\n");
+    printf("}\n\n");
+  }
+
+  assert(false && "TODO: implement this properly");
   return 0;
 }

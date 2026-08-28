@@ -163,7 +163,7 @@ static e_token_t handle_number_literal(e_tokenizer_t *tz_interface)
   return create_new_token(
       e_token_LITERAL, (const char *)substring(tz_interface->source,
                                                tz_interface->current_position - 1,
-                                               tz_interface->char_start + 1));
+                                               tz_interface->current_position));
 }
 
 const char *token_type_as_cstr(e_token_type_t type)
