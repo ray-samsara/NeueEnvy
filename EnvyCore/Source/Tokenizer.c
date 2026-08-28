@@ -5,7 +5,7 @@
 
 #include "Tokenizer.h"
 
-#include <Common/ErrorReporting.h> 
+#include <Common/ErrorReporting.h>
 
 #include <Vendor/stb_ds.h>
 
@@ -111,9 +111,9 @@ static char *substring(const char *str, size_t start, size_t end)
   // fprintf(stderr, "envycore: debug(%s(%p, %zu, %zu)), strlen(result) = %zu\n", __func__, str, start, end, strlen(result));
 
   report_debug("strlen(result) = %zu\n", strlen(result));
-  re_expand_on("where... \n");
-  re_expand_on("... fn_signature  = %s(\"%s\", %zu, %zu)\n", __func__, strip_whitespace(str), start, end);
-  re_expand_on("... fn_retval     = %s\n", result);
+  re_expand_on(CDBG, "where... \n");
+  re_expand_on(CDBG, "... fn_signature  = %s(\"%s\", %zu, %zu)\n", __func__, strip_whitespace(str), start, end);
+  re_expand_on(CDBG, "... fn_retval     = %s\n", result);
 
   return result;
 }
@@ -135,9 +135,9 @@ static const char *collect_register(char c1, int c2)
   result[2] = '\0';
 
   report_debug("c2 = %c (ord=%d)\n", c2, c2);
-  re_expand_on("where... \n");
-  re_expand_on("... fn_signature  = %s('%c', '%c')\n", __func__, c1, c2);
-  re_expand_on("... fn_retval     = %s\n", result);
+  re_expand_on(CDBG, "where... \n");
+  re_expand_on(CDBG, "... fn_signature  = %s('%c', '%c')\n", __func__, c1, c2);
+  re_expand_on(CDBG, "... fn_retval     = %s\n", result);
 
   return result;
 }
@@ -195,7 +195,6 @@ e_tokenizer_t create_new_tokenizer(const char *source, int source_length)
   };
 }
 
-
 // > + . 123 r1, r2, r3
 e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
 {
@@ -226,18 +225,51 @@ e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
         break;
       case '.':
         // dont_expect_anything_else(tz_interface);
+        /*
         if (peek_at_next_char(tz_interface) != '\n')
           report_junk(tz_interface);
-        if (peek_at_next_char(tz_interface) != ' ')
+        else if (peek_at_next_char(tz_interface) != ' ')
           report_junk(tz_interface);
+        */
 
-        arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
+        /*
+        if (peek_at_next_char(tz_interface) == '\n')
+          arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
+        if (peek_at_next_char(tz_interface) == ' ')
+          arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
+        else
+          report_junk(tz_interface);
+        break;
+        */
+
+        bool newline_encountered = false;
+        bool space_encountered = false;
+        switch (peek_at_next_char(tz_interface))
+        {
+          case '\n':
+            newline_encountered = true;
+            arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
+            break;
+          case ' ':
+            space_encountered = true;
+            arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
+            break;
+          default:
+            if (newline_encountered || (newline_encountered && space_encountered))
+            {
+              arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
+              break;
+            }
+            report_warning("control flow is exhausted; ignoring false-positive junk reports for the time being\n");
+            re_expand_on(CWARN, "this is a bug and it should be worked on ASAP.\n");
+            // abort();
+        }
         break;
       case 'r':
         if (isdigit(peek_at_next_char(tz_interface)))
         {
           report_error("alphanumeric registers in envy is WIP and hasn't been implemented yet, cannot continue\n");
-          re_expand_on("register in context: %s\n", substring(tz_interface->source, tz_interface->current_position - 1, tz_interface->current_position));
+          re_expand_on(CDBG, "register in context: %s\n", substring(tz_interface->source, tz_interface->current_position - 1, tz_interface->current_position));
           abort();
 
           // arrput(result, create_new_token(e_token_LITERAL, collect_register(next_character, peek_at_next_char(tz_interface))));
@@ -246,7 +278,7 @@ e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
         arrput(result, create_new_token(
           e_token_REGISTER,
           collect_register(
-            next_character, 
+            next_character,
             tz_interface->source[tz_interface->current_position - 1]
             )
           )
@@ -254,8 +286,8 @@ e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
         break;
 
         /*
-        report_error( 
-          "<FILENAME_HERE>:%d:%d: junk in segment near >>> %s <<<\n", 
+        report_error(
+          "<FILENAME_HERE>:%d:%d: junk in segment near >>> %s <<<\n",
           tz_interface->current_line, tz_interface->char_start,
           substring(tz_interface->source, tz_interface->current_position - 1, tz_interface->current_position)
         );

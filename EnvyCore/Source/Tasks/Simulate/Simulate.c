@@ -10,6 +10,16 @@
 
 #define create_new_register(name, data) (e_reg_t){ name, data }
 #define create_new_stack_object(type, data) (e_stack_object_t){ type, data }
+#define pretty_print_stack(stack)                                              \
+  do {                                                                         \
+    printf("stack[%d] {\n", i);                                                \
+    printf("  .type = '%s'\n", obj_type_as_str(stack[i].type));                \
+    printf("  .data = {\n");                                                   \
+    printf("    .reg_name = '%s'\n", stack[i].data.reg_name);                  \
+    printf("    .reg_data = '%s'\n", stack[i].data.reg_data);                  \
+    printf("  }\n");                                                           \
+    printf("}\n\n");                                                           \
+  } while (0)
 
 static char *obj_type_as_str(e_obj_type type)
 {
@@ -58,13 +68,7 @@ int simulate_tokens(e_token_t *tokens)
 
   for (int i = 0; i < arrlen(stack); ++i)
   {
-    printf("stack[%d] {\n", i);
-    printf("  .type = '%s'\n", obj_type_as_str(stack[i].type));
-    printf("  .data = {\n");
-    printf("    .reg_name = '%s'\n", stack[i].data.reg_name);
-    printf("    .reg_data = '%s'\n", stack[i].data.reg_data);
-    printf("  }\n");
-    printf("}\n\n");
+    // pretty_print_stack(stack);
 
     switch (stack[i].type)
     {

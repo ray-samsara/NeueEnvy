@@ -4,7 +4,6 @@
 #include <string.h>
 
 #include "Envy.h"
-
 #include "Tokenizer.h"
 #include "Common/ErrorReporting.h"
 #include "Tasks/Simulate.h"
