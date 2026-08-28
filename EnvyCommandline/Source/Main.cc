@@ -30,7 +30,7 @@ auto main(int argc, char *argv[]) -> int
       std::printf("... ... date:    %s\n", LIBENVY_COMPILATION_DATE);
       std::printf("commandline:\n");
       std::printf("... version: %s\n\n", ENVY_CMDLINE_VERSION);
-      std::printf("hint: anything enclosed in <> is placeholder info and the compiler wasn't able to pass information from libenvy into the objects\n");
+      std::printf("hint: anything enclosed in <> is placeholder info and the build script wasn't ble to pass information properly\n");
       std::exit(0);
     });
 

@@ -21,6 +21,7 @@ typedef struct
 
 typedef struct
 {
+  const char *filename;
   const char *source;
   int source_length;
   int current_position, current_line;
@@ -29,7 +30,7 @@ typedef struct
 
 const char *token_type_as_cstr(e_token_type_t type);
 e_token_t create_new_token(e_token_type_t type, const char *repr);
-e_tokenizer_t create_new_tokenizer(const char *source, int source_length);
+e_tokenizer_t create_new_tokenizer(const char *filename, const char *source, int source_length);
 e_token_t *start_tokenizer(e_tokenizer_t *tz_interface);
 
 #endif // TOKENIZER_H

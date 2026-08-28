@@ -60,7 +60,7 @@ int envy_start_task(e_task_t *task)
     abort();
   }
   */
-  e_tokenizer_t tz_interface = create_new_tokenizer(source, strlen(source));
+  e_tokenizer_t tz_interface = create_new_tokenizer(task->fn_in, source, strlen(source));
   switch (task->type)
   {
     case e_task_simulate:

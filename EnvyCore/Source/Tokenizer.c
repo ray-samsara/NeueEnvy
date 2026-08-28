@@ -32,8 +32,8 @@
 
 #define report_junk(tz_interface)                                              \
   do {                                                                         \
-    report_error("<FILENAME_HERE> at line %d: segment '%s' contains junk\n",   \
-                 (tz_interface)->current_line,                                 \
+    report_error("%s at line %d: segment '%s' contains junk\n",                \
+                 (tz_interface)->filename, (tz_interface)->current_line,       \
                  substring((tz_interface)->source,                             \
                            (tz_interface)->current_position - 1,               \
                            (tz_interface)->current_position));                 \
@@ -43,8 +43,8 @@
 
 #define report_junk_more_info(tz_interface, msg)                               \
   do {                                                                         \
-    report_error("<FILENAME_HERE> at line %d: segment '%s' contains junk\n",   \
-                 (tz_interface)->current_line,                                 \
+    report_error("%s at line %d: segment '%s' contains junk\n",                \
+                 (tz_interface)->filename, (tz_interface)->current_line,       \
                  substring((tz_interface)->source,                             \
                            (tz_interface)->current_position - 1,               \
                            (tz_interface)->current_position));                 \
@@ -183,9 +183,10 @@ const char *token_type_as_cstr(e_token_type_t type)
   }
 }
 
-e_tokenizer_t create_new_tokenizer(const char *source, int source_length)
+e_tokenizer_t create_new_tokenizer(const char *filename, const char *source, int source_length)
 {
   return (e_tokenizer_t) {
+    .filename = filename,
     .source = source,
     .source_length = source_length,
     .current_line = 1,
@@ -263,7 +264,7 @@ e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
             // report_warning("control flow is exhausted; ignoring false-positive junk reports for the time being\n");
             // re_expand_on(CWARN, "this is a bug and it should be worked on ASAP.\n");
             // abort();
-            report_error("<FILENAME_HERE> at line %d: newline missing\n", tz_interface->current_line);
+            report_error("%s at line %d: newline missing\n", tz_interface->filename, tz_interface->current_line);
             abort();
         }
         break;
