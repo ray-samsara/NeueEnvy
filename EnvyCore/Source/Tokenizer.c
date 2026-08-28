@@ -110,11 +110,6 @@ static char *substring(const char *str, size_t start, size_t end)
   result[substring_length] = '\0';
   // fprintf(stderr, "envycore: debug(%s(%p, %zu, %zu)), strlen(result) = %zu\n", __func__, str, start, end, strlen(result));
 
-  report_debug("strlen(result) = %zu\n", strlen(result));
-  re_expand_on(CDBG, "where... \n");
-  re_expand_on(CDBG, "... fn_signature  = %s(\"%s\", %zu, %zu)\n", __func__, strip_whitespace(str), start, end);
-  re_expand_on(CDBG, "... fn_retval     = %s\n", result);
-
   return result;
 }
 
@@ -133,12 +128,6 @@ static const char *collect_register(char c1, int c2)
   result[0] = c1;
   result[1] = c2;
   result[2] = '\0';
-
-  report_debug("c2 = %c (ord=%d)\n", c2, c2);
-  re_expand_on(CDBG, "where... \n");
-  re_expand_on(CDBG, "... fn_signature  = %s('%c', '%c')\n", __func__, c1, c2);
-  re_expand_on(CDBG, "... fn_retval     = %s\n", result);
-
   return result;
 }
 
