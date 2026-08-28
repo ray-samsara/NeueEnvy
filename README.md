@@ -1,5 +1,5 @@
 <h3 align="center">Neue Envy</h3>
-<p align="center"><i>Version: 0.0.1</i></p>
+<p align="center"><i>Version: 0.2.0</i></p>
 
 <br>
 
