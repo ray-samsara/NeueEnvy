@@ -260,9 +260,11 @@ e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
               arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
               break;
             }
-            report_warning("control flow is exhausted; ignoring false-positive junk reports for the time being\n");
-            re_expand_on(CWARN, "this is a bug and it should be worked on ASAP.\n");
+            // report_warning("control flow is exhausted; ignoring false-positive junk reports for the time being\n");
+            // re_expand_on(CWARN, "this is a bug and it should be worked on ASAP.\n");
             // abort();
+            report_error("<FILENAME_HERE> at line %d: newline missing\n", tz_interface->current_line);
+            abort();
         }
         break;
       case 'r':

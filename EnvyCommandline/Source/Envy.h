@@ -2,7 +2,7 @@
 #define ENVY_H
 
 #ifndef LIBENVY_VERSION
-#define LIBENVY_VERSION   "0.1.0"
+#define LIBENVY_VERSION   "0.1.1"
 #endif
 #define LIBENVY_DEV_STAGE "alpha"
 
@@ -15,7 +15,7 @@
 #endif // LIBENVY_CC_VERSION
 
 #ifndef LIBENVY_COMPILATION_DATE
-#define LIBENVY_COMPILATION_DATE "2026-08-29 02:41:38.613731"
+#define LIBENVY_COMPILATION_DATE "2026-08-29 02:49:26.503786"
 #endif
 
 typedef enum
