@@ -54,6 +54,8 @@ static e_stack_object_t *populate_stack(e_token_t *tokens)
 int simulate_tokens(e_token_t *tokens)
 {
   e_stack_object_t *stack = populate_stack(tokens);
+  int *semantic_stack = NULL;
+
   for (int i = 0; i < arrlen(stack); ++i)
   {
     printf("stack[%d] {\n", i);
@@ -63,8 +65,22 @@ int simulate_tokens(e_token_t *tokens)
     printf("    .reg_data = '%s'\n", stack[i].data.reg_data);
     printf("  }\n");
     printf("}\n\n");
+
+    switch (stack[i].type)
+    {
+      case eo_MOVE:
+        arrput(semantic_stack, atoi(stack[i].data.reg_data));
+        break;
+      case eo_ADDV:
+        int lhs = arrpop(semantic_stack);
+        int rhs = arrpop(semantic_stack);
+        arrput(semantic_stack, lhs + rhs);
+        break;
+      case eo_DUMP:
+        printf("%d\n", arrpop(semantic_stack));
+        break;
+    }
   }
 
-  assert(false && "TODO: implement this properly");
   return 0;
 }
