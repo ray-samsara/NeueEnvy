@@ -163,6 +163,9 @@ const char *token_type_as_cstr(e_token_type_t type)
     case e_token_NULL: return "e_token_NULL";
     case e_token_MOVE: return "e_token_MOVE";
     case e_token_ADDV: return "e_token_ADDV";
+    case e_token_SUBV: return "e_token_SUBV";
+    case e_token_MULV: return "e_token_MULV";
+    case e_token_DIVV: return "e_token_DIVV";
     case e_token_DUMP: return "e_token_DUMP";
     case e_token_REGISTER: return "e_token_REGISTER";
     case e_token_LITERAL: return "e_token_LITERAL";
@@ -212,6 +215,18 @@ e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
       case '+':
         dont_expect_anything_else(tz_interface);
         arrput(result, create_new_token(e_token_ADDV, char_as_cstr(next_character)));
+        break;
+      case '-':
+        dont_expect_anything_else(tz_interface);
+        arrput(result, create_new_token(e_token_SUBV, char_as_cstr(next_character)));
+        break;
+      case '*':
+        dont_expect_anything_else(tz_interface);
+        arrput(result, create_new_token(e_token_MULV, char_as_cstr(next_character)));
+        break;
+      case '/':
+        dont_expect_anything_else(tz_interface);
+        arrput(result, create_new_token(e_token_DIVV, char_as_cstr(next_character)));
         break;
       case '.':
         // dont_expect_anything_else(tz_interface);

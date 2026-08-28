@@ -4,6 +4,9 @@
 typedef enum {
   eo_MOVE,
   eo_ADDV,
+  eo_SUBV,
+  eo_MULV,
+  eo_DIVV,
   eo_DUMP,
 } e_obj_type;
 
@@ -12,7 +15,7 @@ typedef enum {
 //  .type: eo_MOVE,
 //  .data: {
 //    .reg_name: "ra",
-//    .reg_data: "5" 
+//    .reg_data: "5"
 //  }
 // }
 typedef struct {

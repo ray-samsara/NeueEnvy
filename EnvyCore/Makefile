@@ -2,7 +2,7 @@
 # TODO: add cmake build script so microsofters can compile this too
 
 NAME             := envycore
-VERSION          := 0.1.1
+VERSION          := 0.2.0
 DEV_STAGE				 := alpha
 
 CXX              := c++
