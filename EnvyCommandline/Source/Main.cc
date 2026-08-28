@@ -20,7 +20,7 @@ auto main(int argc, char *argv[]) -> int
     .abbreviation('v')
     .description("shows version information")
     .callback([&]{
-      std::printf("envy\n");
+      std::printf("envy - human readable bytecode language\n");
       std::printf("libenvy:\n");
       std::printf("... version: %s\n", LIBENVY_VERSION);
       std::printf("... stage:   %s\n", LIBENVY_DEV_STAGE);
@@ -43,6 +43,11 @@ auto main(int argc, char *argv[]) -> int
     .abbreviation('s')
     .description("simulates input file without compiling it")
     .callback([&]{ t = e_task_simulate; });
+
+  parser["preview-tokens"]
+    .abbreviation('p')
+    .description("for debugging purposes; pretty print tokens as presented by the ")
+    .callback([&]{ t = e_task_previewtokens; });
 
   parser[""]
     .bind(i);

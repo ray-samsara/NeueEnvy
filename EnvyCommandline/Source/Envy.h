@@ -2,7 +2,7 @@
 #define ENVY_H
 
 #ifndef LIBENVY_VERSION
-#define LIBENVY_VERSION   "0.1.0"
+#define LIBENVY_VERSION   "0.0.1"
 #endif
 #define LIBENVY_DEV_STAGE "alpha"
 
@@ -15,13 +15,14 @@
 #endif // LIBENVY_CC_VERSION
 
 #ifndef LIBENVY_COMPILATION_DATE
-#define LIBENVY_COMPILATION_DATE "2026-08-23 06:20:51.214466"
+#define LIBENVY_COMPILATION_DATE "2026-08-28 13:23:05.427947"
 #endif
 
 typedef enum
 {
   e_task_compile,
   e_task_simulate,
+  e_task_previewtokens
 } e_task_type_t;
 
 typedef struct
