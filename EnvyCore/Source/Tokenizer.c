@@ -48,7 +48,7 @@
                  substring((tz_interface)->source,                             \
                            (tz_interface)->current_position - 1,               \
                            (tz_interface)->current_position));                 \
-    re_expand_on(msg) abort();                                                 \
+    re_expand_on(CERR, msg) abort();                                           \
                                                                                \
   } while (0)
 
@@ -131,6 +131,52 @@ static const char *collect_register(char c1, int c2)
   return result;
 }
 
+// uses stb_ds
+static char *form_string_from_int_array(int *values)
+{
+  size_t length = arrlen(values);
+  size_t string_size = 1;
+  char *result;
+  char *cursor;
+  int written;
+
+  for (size_t i = 0; i < length; ++i)
+  {
+    written = snprintf(NULL, 0, "%d", values[i]);
+
+    if (written < 0)
+    {
+      return NULL;
+    }
+
+    string_size += (size_t)written;
+
+    if (i + 1 < length)
+    {
+      string_size += 1;
+    }
+  }
+
+  result = malloc(string_size);
+
+  if (result == NULL)
+  {
+    return NULL;
+  }
+
+  cursor = result;
+
+  for (size_t i = 0; i < length; ++i)
+  {
+    written = sprintf(cursor, "%d", values[i]);
+    cursor += written;
+  }
+
+  *cursor = '\0';
+
+  return result;
+}
+
 static bool char_matches(e_tokenizer_t *tz_interface, char target)
 {
   if (tz_interface->current_position >= tz_interface->source_length)
@@ -144,15 +190,29 @@ static bool char_matches(e_tokenizer_t *tz_interface, char target)
 
 static e_token_t handle_number_literal(e_tokenizer_t *tz_interface)
 {
+  /*
   while (isdigit(peek_at_next_char(tz_interface)))
   {
-    tz_interface->source[tz_interface->current_position++];
+    tz_interface->current_position++;
+  }
+
+  if (peek_at_next_char(tz_interface) == '.' && isdigit(peek_further_at_next_char(tz_interface, 2)))
+  {
+    report_junk_more_info(tz_interface, "envy does not support floating point characters\n");
+    abort();
   }
 
   return create_new_token(
       e_token_LITERAL, (const char *)substring(tz_interface->source,
                                                tz_interface->current_position - 1,
                                                tz_interface->current_position));
+  */
+  int *collected_digits = NULL;
+  while (isdigit(peek_at_next_char(tz_interface)))
+  {
+    arrput(collected_digits, tz_interface->source[tz_interface->current_position++]);
+  }
+  return create_new_token(e_token_LITERAL, form_string_from_int_array(collected_digits));
 }
 
 const char *token_type_as_cstr(e_token_type_t type)
@@ -265,10 +325,13 @@ e_token_t *start_tokenizer(e_tokenizer_t *tz_interface)
               arrput(result, create_new_token(e_token_DUMP, char_as_cstr(next_character)));
               break;
             }
-            // report_warning("control flow is exhausted; ignoring false-positive junk reports for the time being\n");
-            // re_expand_on(CWARN, "this is a bug and it should be worked on ASAP.\n");
-            // abort();
-            report_error("%s at line %d: newline missing\n", tz_interface->filename, tz_interface->current_line);
+
+            if (!newline_encountered)
+            {
+              report_error("%s at line %d: newline missing\n", tz_interface->filename, tz_interface->current_line);
+              abort();
+            }
+            report_junk(tz_interface);
             abort();
         }
         break;

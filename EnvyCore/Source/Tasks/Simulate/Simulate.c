@@ -6,6 +6,9 @@
 
 #include <Tasks/Simulate.h>
 
+#if defined(_WIN32) && defined(__MINGW32__) || defined(__MINGW64__)
+#define STB_DS_IMPLEMENTATION
+#endif
 #include <Vendor/stb_ds.h>
 
 #define create_new_register(name, data) (e_reg_t){ name, data }
