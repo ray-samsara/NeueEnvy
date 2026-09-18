@@ -28,15 +28,18 @@
 
 #include <Tasks/Simulate.h>
 
-#if defined(_WIN32) && defined(__MINGW32__) || defined(__MINGW64__)
+// #if defined(_WIN32) && defined(__MINGW32__) || defined(__MINGW64__)
 #define STB_DS_IMPLEMENTATION
-#endif
+// #endif
 #include <Vendor/stb_ds.h>
 
-#define create_new_register(name, data) (e_reg_t){ name, data }
-#define create_new_stack_object(type, data) (e_stack_object_t){ type, data }
+#define create_new_register(name, data)                                        \
+  (e_reg_t) { name, data }
+#define create_new_stack_object(type, data)                                    \
+  (e_stack_object_t) { type, data }
 #define pretty_print_stack(stack)                                              \
-  do {                                                                         \
+  do                                                                           \
+  {                                                                            \
     printf("stack[%d] {\n", i);                                                \
     printf("  .type = '%s'\n", obj_type_as_str(stack[i].type));                \
     printf("  .data = {\n");                                                   \
@@ -50,13 +53,20 @@ static char *obj_type_as_str(e_obj_type type)
 {
   switch (type)
   {
-    case eo_MOVE: return "eo_MOVE";
-    case eo_ADDV: return "eo_ADDV";
-    case eo_SUBV: return "eo_SUBV";
-    case eo_MULV: return "eo_MULV";
-    case eo_DIVV: return "eo_DIVV";
-    case eo_DUMP: return "eo_DUMP";
-    default: return "<invalid object type>";
+    case eo_MOVE:
+      return "eo_MOVE";
+    case eo_ADDV:
+      return "eo_ADDV";
+    case eo_SUBV:
+      return "eo_SUBV";
+    case eo_MULV:
+      return "eo_MULV";
+    case eo_DIVV:
+      return "eo_DIVV";
+    case eo_DUMP:
+      return "eo_DUMP";
+    default:
+      return "<invalid object type>";
   }
 }
 
@@ -72,19 +82,29 @@ static e_stack_object_t *populate_stack(e_token_t *tokens)
       case e_token_NULL:
         break;
       case e_token_MOVE:
-        arrput(stack, create_new_stack_object(eo_MOVE, create_new_register(tokens[i+2].repr, tokens[i+1].repr)));
+        arrput(stack, create_new_stack_object(
+                          eo_MOVE, create_new_register(tokens[i + 2].repr,
+                                                       tokens[i + 1].repr)));
         break;
       case e_token_ADDV:
-        arrput(stack, create_new_stack_object(eo_ADDV, create_new_register(tokens[i+2].repr, tokens[i+1].repr)));
+        arrput(stack, create_new_stack_object(
+                          eo_ADDV, create_new_register(tokens[i + 2].repr,
+                                                       tokens[i + 1].repr)));
         break;
       case e_token_SUBV:
-        arrput(stack, create_new_stack_object(eo_SUBV, create_new_register(tokens[i+2].repr, tokens[i+1].repr)));
+        arrput(stack, create_new_stack_object(
+                          eo_SUBV, create_new_register(tokens[i + 2].repr,
+                                                       tokens[i + 1].repr)));
         break;
       case e_token_MULV:
-        arrput(stack, create_new_stack_object(eo_MULV, create_new_register(tokens[i+2].repr, tokens[i+1].repr)));
+        arrput(stack, create_new_stack_object(
+                          eo_MULV, create_new_register(tokens[i + 2].repr,
+                                                       tokens[i + 1].repr)));
         break;
       case e_token_DIVV:
-        arrput(stack, create_new_stack_object(eo_DIVV, create_new_register(tokens[i+2].repr, tokens[i+1].repr)));
+        arrput(stack, create_new_stack_object(
+                          eo_DIVV, create_new_register(tokens[i + 2].repr,
+                                                       tokens[i + 1].repr)));
         break;
       case e_token_DUMP:
         arrput(stack, create_new_stack_object(eo_DUMP, {0}));
@@ -92,7 +112,7 @@ static e_stack_object_t *populate_stack(e_token_t *tokens)
       case e_token_REGISTER:
       case e_token_LITERAL:
         break;
-      }
+    }
   }
 
   return stack;
@@ -107,7 +127,8 @@ int simulate_tokens(e_token_t *tokens)
   {
     // pretty_print_stack(stack);
 
-    // TODO: for -, * and /. it's a very ballsy workaround for how the tokenizer tokenizes registers. FIX IT!
+    // TODO: for -, * and /. it's a very ballsy workaround for how the tokenizer
+    // tokenizes registers. FIX IT!
     switch (stack[i].type)
     {
       case eo_MOVE:

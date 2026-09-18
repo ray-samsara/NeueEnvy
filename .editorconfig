@@ -4,3 +4,7 @@ indent_style = space
 
 [Makefile]
 indent_style = tab
+
+[*.sh]
+indent_size = 8
+indent_style = tab

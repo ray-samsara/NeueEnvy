@@ -25,8 +25,8 @@
 set -e
 
 if [[ ! -d ../build-envycore ]]; then
-  echo "build envycore first"
-  exit -1
+	echo "build envycore first"
+	exit 1
 fi
 
 cp ../build-envycore/include/Envy.h ./Source/Envy.h

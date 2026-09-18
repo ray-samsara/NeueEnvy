@@ -1,0 +1,11 @@
+Language: Cpp
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterControlStatement: Always
+  AfterFunction: true
+  BeforeElse: true
+
+IndentCaseLabels: true
+IndentCaseBlocks: true

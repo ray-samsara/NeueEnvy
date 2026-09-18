@@ -10,6 +10,8 @@ CC               := cc
 
 CFLAGS           := -Wno-discarded-qualifiers -Wall -Wextra -Wpedantic -O0 -ggdb -I./Include -I. -I./Source
 
+PYTHON_ALIAS		 := python
+
 OUTPUT_FILE_NAME := $(NAME).a
 
 BUILD_DIR        := ../build-$(NAME)
@@ -31,7 +33,7 @@ $(BUILD_DIR)/lib/$(OUTPUT_FILE_NAME): $(OBJECTS)
 	ar rcs $@ $^
 	@if [ -d "./Include" ]; then cp -R ./Include/. $(BUILD_DIR)/include/ 2>/dev/null || true; fi
 	@echo "forming definitions from ./Envy.h"
-	python ./version_definitions_prepwork.py "$(VERSION)" "$(DEV_STAGE)" "$(CC)" "$(shell $(CC) -dumpversion)" "$(BUILD_DIR)/include/Envy.h"
+	$(PYTHON_ALIAS) ./version_definitions_prepwork.py "$(VERSION)" "$(DEV_STAGE)" "$(CC)" "$(shell $(CC) -dumpversion)" "$(BUILD_DIR)/include/Envy.h"
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
